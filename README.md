@@ -245,6 +245,8 @@ names of its operations and what the AI found:
 - The stream of the profiler panel also builds the spans, names the operations (once per method and code version),
   describes the request, and removes the usual secrets before anything goes to the AI. It reads the source from the git
   repositories in `TRACE_GIT_REPOSITORIES` (the project directory by default), including uncommitted files.
+  - This approach removes the need to do any path mapping anywhere: a file is not identified by path, but by it's content.
+    It also means the same cache works for in-container and on-host.
 
 In the demo, both services write their traces into the same `traces` volume, mounted at `var/share/traces`.
 
